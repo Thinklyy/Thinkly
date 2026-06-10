@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thinkly – Encuentra tu tutor universitario</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-icon"><i class="fas fa-graduation-cap"></i></span>
+        <span class="logo-text">Think<strong>ly</strong></span>
+      </div>
+      <nav class="nav-links">
+        <a href="#ramas">Áreas</a>
+        <a href="#como-funciona">¿Cómo funciona?</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+    </div>
+    <div class="container hero-content">
+      <p class="hero-eyebrow">Plataforma de tutorías personalizadas</p>
+      <h1 class="hero-title">Aprende con quien<br><span class="accent">ya lo dominó</span></h1>
+      <p class="hero-sub">Conectamos estudiantes con tutores especializados en las áreas más exigentes de la carrera.</p>
+      <a href="#ramas" class="btn btn-primary">Ver áreas disponibles</a>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona" class="how-section">
+    <div class="container">
+      <h2 class="section-title">¿Cómo funciona?</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-icon"><i class="fas fa-book-open"></i></div>
+          <h3>Elige tu materia</h3>
+          <p>Selecciona el área y el curso en el que necesitas ayuda.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon"><i class="fas fa-user-tie"></i></div>
+          <h3>Conoce tu tutor</h3>
+          <p>Revisa el perfil, experiencia y tarifa de cada tutor disponible.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon"><i class="fas fa-calendar-check"></i></div>
+          <h3>Agenda tu sesión</h3>
+          <p>Elige el día y hora según la disponibilidad del tutor.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+          <h3>¡Empieza a aprender!</h3>
+          <p>Recibe tu confirmación por WhatsApp y correo electrónico.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RAMAS -->
+  <section id="ramas" class="ramas-section">
+    <div class="container">
+      <h2 class="section-title">Áreas de tutoría</h2>
+      <p class="section-sub">Selecciona un área para ver los cursos disponibles.</p>
+      <div class="ramas-grid">
+
+        <div class="rama-card" onclick="mostrarCursos('matematicas')">
+          <div class="rama-icon-wrap">
+            <i class="fas fa-square-root-alt"></i>
+          </div>
+          <h3>Matemáticas</h3>
+          <p>Cálculo, Álgebra y más</p>
+          <span class="rama-badge">5 cursos</span>
+        </div>
+
+        <div class="rama-card" onclick="mostrarCursos('fisica')">
+          <div class="rama-icon-wrap">
+            <i class="fas fa-atom"></i>
+          </div>
+          <h3>Física</h3>
+          <p>General, Aplicada y Médica</p>
+          <span class="rama-badge">5 cursos</span>
+        </div>
+
+        <div class="rama-card" onclick="mostrarCursos('quimica')">
+          <div class="rama-icon-wrap">
+            <i class="fas fa-flask"></i>
+          </div>
+          <h3>Química</h3>
+          <p>General, Orgánica y Analítica</p>
+          <span class="rama-badge">8 cursos</span>
+        </div>
+
+        <div class="rama-card" onclick="mostrarCursos('biologia')">
+          <div class="rama-icon-wrap">
+            <i class="fas fa-dna"></i>
+          </div>
+          <h3>Biología</h3>
+          <p>Próximamente</p>
+          <span class="rama-badge coming">Próximamente</span>
+        </div>
+
+        <div class="rama-card" onclick="mostrarCursos('medicina')">
+          <div class="rama-icon-wrap">
+            <i class="fas fa-heartbeat"></i>
+          </div>
+          <h3>Medicina</h3>
+          <p>Próximamente</p>
+          <span class="rama-badge coming">Próximamente</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL: CURSOS -->
+  <div id="modal-cursos" class="modal-overlay" onclick="cerrarModalCursos(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="cerrarModal('modal-cursos')">&times;</button>
+      <h2 id="modal-cursos-titulo" class="modal-title"></h2>
+      <p class="modal-sub">Selecciona el curso para ver los tutores disponibles.</p>
+      <div id="lista-cursos" class="cursos-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: TUTORES -->
+  <div id="modal-tutores" class="modal-overlay" onclick="cerrarModalTutores(event)">
+    <div class="modal-box wide">
+      <button class="modal-close" onclick="cerrarModal('modal-tutores')">&times;</button>
+      <button class="btn-back" onclick="volverACursos()"><i class="fas fa-arrow-left"></i> Volver</button>
+      <h2 id="modal-tutores-titulo" class="modal-title"></h2>
+      <p class="modal-sub">Conoce a los tutores disponibles para este curso.</p>
+      <div id="lista-tutores" class="tutores-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: PERFIL TUTOR -->
+  <div id="modal-perfil" class="modal-overlay" onclick="cerrarModalPerfil(event)">
+    <div class="modal-box wide">
+      <button class="modal-close" onclick="cerrarModal('modal-perfil')">&times;</button>
+      <button class="btn-back" onclick="volverATutores()"><i class="fas fa-arrow-left"></i> Volver</button>
+      <div id="perfil-contenido" class="perfil-layout"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: FORMULARIO + CALENDARIO -->
+  <div id="modal-form" class="modal-overlay" onclick="cerrarModalForm(event)">
+    <div class="modal-box wide">
+      <button class="modal-close" onclick="cerrarModal('modal-form')">&times;</button>
+      <button class="btn-back" onclick="volverAPerfil()"><i class="fas fa-arrow-left"></i> Volver al perfil</button>
+      <h2 class="modal-title">Solicitar tutoría</h2>
+      <p class="modal-sub">Completa tu información y elige un horario disponible.</p>
+      <div class="form-cal-layout">
+
+        <!-- FORMULARIO -->
+        <div class="form-section">
+          <h3 class="form-section-title">Tus datos</h3>
+          <div class="form-group">
+            <label>Nombre completo</label>
+            <input type="text" id="f-nombre" placeholder="Ej: María García López"/>
+          </div>
+          <div class="form-group">
+            <label>Número de identificación</label>
+            <input type="text" id="f-id" placeholder="Ej: 1-1234-5678"/>
+          </div>
+          <div class="form-group">
+            <label>Número de teléfono (WhatsApp)</label>
+            <input type="tel" id="f-tel" placeholder="Ej: +506 8888-9999"/>
+          </div>
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" id="f-email" placeholder="Ej: estudiante@ucr.ac.cr"/>
+          </div>
+          <div class="form-group">
+            <label>¿En qué necesitas ayuda?</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="ayuda" value="todos" checked onchange="toggleTemaTutoria(this)"/>
+                Todos los temas del curso
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="ayuda" value="especifico" onchange="toggleTemaTutoria(this)"/>
+                Tema específico
+              </label>
+            </div>
+          </div>
+          <div class="form-group" id="grupo-tema" style="display:none;">
+            <label>Describe el tema específico</label>
+            <textarea id="f-tema" rows="3" placeholder="Ej: Integrales por partes, límites al infinito..."></textarea>
+          </div>
+        </div>
+
+        <!-- CALENDARIO -->
+        <div class="calendar-section">
+          <h3 class="form-section-title">Disponibilidad del tutor</h3>
+          <div id="calendario-wrap">
+            <div class="cal-header">
+              <button onclick="cambiarMes(-1)" class="cal-nav"><i class="fas fa-chevron-left"></i></button>
+              <span id="cal-mes-label"></span>
+              <button onclick="cambiarMes(1)" class="cal-nav"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div id="cal-grid" class="cal-grid"></div>
+            <div id="horarios-wrap" class="horarios-wrap" style="display:none;">
+              <h4 id="horarios-titulo"></h4>
+              <div id="lista-horarios" class="horarios-list"></div>
+            </div>
+            <div id="seleccion-resumen" class="seleccion-resumen" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-submit-wrap">
+        <button class="btn btn-primary btn-large" onclick="enviarSolicitud()">
+          <i class="fas fa-paper-plane"></i> Enviar solicitud
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRMACIÓN -->
+  <div id="modal-confirmacion" class="modal-overlay">
+    <div class="modal-box small">
+      <div class="confirm-icon"><i class="fas fa-check-circle"></i></div>
+      <h2 class="modal-title">¡Solicitud enviada!</h2>
+      <p id="confirm-msg" class="modal-sub"></p>
+      <button class="btn btn-primary" onclick="cerrarTodo()">Volver al inicio</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="contacto" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <span class="logo-icon"><i class="fas fa-graduation-cap"></i></span>
+        <span class="logo-text">Think<strong>ly</strong></span>
+      </div>
+      <p class="footer-copy">© 2025 Thinkly · Plataforma de tutorías personalizadas</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
